@@ -1,0 +1,267 @@
+/* HR presentation only; system actions and data contracts stay in platform packages. */
+.hr-business-host { width:100%; height:100%; min-height:0; min-width:0; }
+.hr-business-host--standalone { display:flex; flex-direction:column; gap:16px; padding:20px; overflow:auto; }
+.hr-shared-page { width:100%; height:100%; display:flex; flex-direction:column; gap:16px; overflow:hidden; }
+.hr-business-heading { flex:0 0 auto; }
+.hr-business-heading__actions { display:flex; align-items:center; gap:8px; }
+.hr-business-heading__actions .el-button { height:38px; border-radius:9px; box-shadow:0 4px 10px #2563eb20; }
+.hr-shared-filter { flex:0 0 auto; min-width:0; }
+.hr-shared-columns { display:flex; gap:16px; flex:1; min-width:0; min-height:0; }
+.hr-shared-side { flex:0 0 220px; min-width:0; min-height:0; overflow:auto; border:1px solid var(--wecom-line); background:white; border-radius:12px; padding:16px; }
+.hr-shared-main { display:flex; flex:1; min-width:0; min-height:0; flex-direction:column; gap:12px; }
+.hr-shared-toolbar { flex:0 0 48px; background:white; border:1px solid var(--wecom-line); border-radius:12px; }
+.hr-shared-toolbar .list-section-tabs>span { position:relative; display:flex; align-items:center; gap:8px; height:48px; color:var(--wecom-primary); font-weight:600; padding:0 3px; }
+.hr-shared-toolbar .list-section-tabs>span:after { content:''; position:absolute; height:2px; background:var(--wecom-primary); left:0; right:0; bottom:0; }
+.hr-shared-toolbar em { font-style:normal; font-size:12px; padding:1px 6px; border-radius:10px; background:var(--wecom-primary-soft); }
+.hr-table-mode { display:flex; align-items:center; gap:6px; color:var(--wecom-primary); background:var(--wecom-primary-soft); padding:6px 10px; border-radius:6px; font-size:13px; }
+.hr-shared-grid { flex:1; min-width:0; min-height:0; overflow:hidden; background:white; border-radius:8px; }
+.hr-shared-grid>.zz-table-wrapper, .hr-shared-grid>.catalog-table { height:100%; }
+.hr-shared-grid .vxe-table { font-size:14px; --vxe-ui-font-color:#6b7280; --vxe-ui-table-header-background-color:#fbfdff; --vxe-ui-table-border-color:#f1f5f9; --vxe-ui-table-row-hover-background-color:#f8fbff; }
+.hr-shared-grid .vxe-header--column { color:#9ca3af; font-weight:600; }
+.hr-shared-grid .vxe-body--column { height:48px; }
+.hr-shared-grid .vxe-cell { padding-inline:16px; }
+.hr-shared-grid .vxe-body--column:first-child { color:#273244; font-weight:500; }
+.hr-shared-grid .el-table { --el-table-header-bg-color:#fbfdff; --el-table-header-text-color:#9ca3af; --el-table-text-color:#6b7280; --el-table-border-color:#f1f5f9; font-size:14px; }
+.hr-shared-grid .el-table__cell { padding:12px 0; }
+.density-compact .vxe-body--column { height:34px; }
+.density-relaxed .vxe-body--column { height:62px; }
+.hr-shared-page .list-pagination { margin:0; padding:0; }
+.hr-shared-page .pagination-container { width:100%; background:transparent; padding:0; margin:0; }
+.hr-eom-condition .zz-form .form-buttons-con { display:none; }
+.hr-eom-condition .mobile-filter-group .el-form-item { margin-bottom:0; }
+.hr-eom-condition .mobile-filter-group .el-input, .hr-eom-condition .mobile-filter-group .el-select { width:100%; }
+.hr-eom-condition .el-input__wrapper, .hr-eom-condition .el-select__wrapper { box-shadow:0 0 0 1px #e5e7eb inset; border-radius:7px; min-height:34px; }
+.hr-shared-custom { flex:1; min-width:0; min-height:0; overflow:auto; }
+.hr-shared-custom>.body { height:100%; display:flex; gap:16px; min-height:0; }
+.hr-shared-custom>.body>.left { flex:0 0 230px; width:auto!important; margin:0!important; background:white; border:1px solid var(--wecom-line); border-radius:12px; overflow:auto; }
+.hr-shared-custom>.body>.right { flex:1; min-width:0; width:auto!important; overflow:auto; }
+.hr-shared-custom .body .condition { background:transparent; padding:0 0 16px; }
+.hr-shared-custom .body .table { width:100%; border-radius:8px; }
+.hr-shared-custom .body .label { font-weight:600; color:var(--wecom-ink); }
+.hr-business-host .organization-page { flex:1; height:auto; min-height:0; gap:16px; padding:0; background:transparent; }
+.hr-business-host .organization-card { border:1px solid var(--wecom-line); border-radius:12px; box-shadow:none; }
+.hr-business-host .organization-page .panel-header h3 { color:var(--wecom-ink); font-size:16px; }
+.hr-business-host .organization-page .panel-header span { font-size:12px; color:var(--wecom-ink-3); }
+.hr-business-host .organization-page .tree-panel > .panel-header { min-height:24px; margin-bottom:12px; }
+.hr-business-host .organization-page .tree-panel > .panel-header > div:first-child { margin-right:auto; }
+.hr-business-host .organization-page .tree-panel > .panel-header > div:first-child > span { display:none; }
+.hr-business-host .organization-page .tree-panel > .panel-header h3 { margin:0; white-space:nowrap; }
+.hr-business-host .organization-help { display:inline-flex; vertical-align:super; align-items:center; justify-content:center; width:16px; height:16px; margin-left:3px; padding:1px; border:0; border-radius:4px; background:transparent; color:var(--wecom-ink-3); cursor:help; }
+.hr-business-host .organization-help svg { width:14px; height:14px; }
+.hr-business-host .organization-help:hover, .hr-business-host .organization-help:focus-visible { color:var(--wecom-primary); background:var(--wecom-primary-soft); }
+.hr-business-host .organization-help:focus-visible { outline:2px solid var(--wecom-primary); outline-offset:2px; }
+.hr-business-host .el-dialog { max-width:92vw; }
+/* Dialogs are teleported outside BusinessHost. Cover native and shared forms,
+   including grouped rows, without changing their configured column spans. */
+.el-dialog .zz-form > .el-row,
+.el-dialog .zz-form > .el-row > .form-group > .el-row {
+  margin-inline:-12px!important;
+}
+.el-dialog .zz-form > .el-row > .el-col,
+.el-dialog .zz-form > .el-row > .form-group > .el-row > .el-col {
+  min-width:0;
+  padding-inline:12px!important;
+}
+.el-dialog .zz-form > .el-row > .form-group { width:100%; min-width:0; padding-inline:12px; }
+/* ZZModal renders its footer inside the body; ZZForm renders actions inside
+   a form item. ZZButton adds a block wrapper in all three footer variants. */
+.el-dialog .el-dialog__footer,
+.el-dialog .footer-button,
+.el-dialog .zz-form .form-buttons-con .form-buttons {
+  display:flex;
+  width:100%;
+  margin-inline:0;
+  justify-content:flex-end;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.el-dialog__footer > div {
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:12px;
+}
+:is(.el-dialog__footer, .footer-button, .form-buttons) > * { flex:0 0 auto; }
+.el-dialog :is(.el-dialog__footer, .footer-button, .form-buttons) .el-button { margin-inline:0; }
+@media(max-width:1000px) {
+  .hr-shared-columns { overflow:auto; flex-direction:column; }
+  .hr-shared-side { flex:0 0 auto; max-height:200px; }
+  .hr-shared-main { min-height:420px; }
+  .hr-shared-custom>.body { flex-direction:column; overflow:auto; }
+  .hr-shared-custom>.body>.left { flex:0 0 auto; max-height:280px; }
+  .hr-shared-custom>.body>.right { min-height:400px; }
+  .hr-business-host .organization-page { grid-template-columns:1fr; display:flex; flex-direction:column; overflow:visible; }
+  .hr-business-host .organization-page .tree-panel { min-height:200px; }
+  .hr-business-host .organization-page .member-panel { min-height:380px; }
+  .hr-business-host .organization-page .editor-panel { min-height:440px; }
+}
+@media(max-width:720px) {
+  .el-dialog .zz-form > .el-row > .el-col,
+  .el-dialog .zz-form > .el-row > .form-group > .el-row > .el-col { flex-basis:100%; max-width:100%; }
+  .hr-business-host--standalone { padding:16px 14px; }
+  .hr-shared-page { gap:12px; }
+  .hr-shared-toolbar .feature-head-actions > :is(.record-count, .list-view-switch, .hr-table-mode, .hr-list-settings) { display:none; }
+  .hr-shared-toolbar .feature-head-actions { margin-left:auto; flex-shrink:0; }
+  .hr-business-heading { flex-wrap:wrap; gap:10px; }
+  .hr-eom-condition .mobile-filter-group .el-row { display:grid; grid-template-columns:1fr; gap:12px; }
+  .hr-shared-page .list-pagination { overflow-x:auto; }
+  .hr-business-host .organization-page .panel-header { flex-wrap:wrap; }
+}
+
+.hr-editor-subtitle { color:var(--wecom-ink-2); font-size:14px; }
+.hr-shared-page.is-editor .hr-shared-grid { overflow:auto; padding:24px; border:1px solid var(--wecom-line); border-radius:12px; }
+.hr-shared-page.is-editor .user-increase { height:auto; max-width:1000px; margin:0 auto; }
+@media(max-width:720px) { .hr-shared-page.is-editor .hr-shared-grid { padding:16px; } .hr-shared-page.is-editor .el-row { display:flex; flex-direction:column; } .hr-shared-page.is-editor .el-col { width:100%; max-width:100%; flex:0 0 auto; } }
+
+.hr-native-condition-form .mobile-filter-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.hr-native-condition-form .el-form-item { margin:0; min-width:0; }
+.hr-native-condition-form .el-form-item__label { color:var(--wecom-ink-3); font-size:12px; padding:0 0 5px; }
+.hr-native-condition-form .el-form-item__content { min-width:0; }
+.hr-native-condition-form .mobile-filter-actions>div { display:flex; flex-direction:column; gap:8px; min-width:92px; }
+.hr-native-condition-form .mobile-filter-actions .el-button { margin:0; color:var(--wecom-primary); border:0; border-radius:8px; background:transparent; }
+.hr-native-condition-form .mobile-filter-actions .el-button--primary { background:white; height:36px; }
+.hr-shared-grid .el-table td.el-table__cell { height:48px; }
+.density-compact .hr-shared-grid .el-table td.el-table__cell { height:34px; padding:4px 0; }
+.density-relaxed .hr-shared-grid .el-table td.el-table__cell { height:62px; }
+@media(max-width:720px) { .hr-native-condition-form .mobile-filter-group { grid-template-columns:1fr; } }
+
+.hr-shared-grid .vxe-header--column { border-right-color:transparent!important; }
+.hr-shared-grid .vxe-body--column:nth-child(3) { font-weight:600; color:var(--wecom-ink); }
+.hr-shared-page .el-pagination .el-pager li { border-radius:6px; }
+.hr-shared-page .el-pagination .el-pager li.is-active { color:var(--wecom-primary); background:var(--wecom-primary-soft); }
+
+.hr-shared-grid .el-button.is-plain { border-color:transparent; background:transparent; box-shadow:none; padding:4px 7px; }
+.hr-shared-grid .el-button.is-plain:hover { background:var(--wecom-primary-soft); }
+
+.hr-shared-grid .el-button { border:0; background:transparent; box-shadow:none; padding:4px 7px; }
+.hr-shared-grid .el-button--primary:not(.is-disabled) { color:var(--wecom-primary); }
+.hr-shared-grid .el-button:hover { background:var(--wecom-primary-soft); }
+@media(max-width:720px) {
+  .hr-shared-grid .el-button { padding:4px; font-size:12px; }
+}
+/* Platform menu metadata supplies inline borders; HR table actions use the EOM link presentation. */
+.hr-shared-grid .el-button { border:0!important; }
+
+/* Match EOM-PC grouped filters, including its container-width breakpoints. */
+.hr-shared-filter,.hr-eom-condition{container-type:inline-size}
+.hr-eom-condition .feature-filter-layout{grid-template-columns:repeat(var(--filter-groups,2),minmax(0,1fr)) max-content}
+.hr-eom-condition .feature-filter-layout>.mobile-filter-actions{grid-column:-2;grid-row:auto}
+/* Full rows fill the container; final-row cards keep their column width.
+   Reserve action space only when the final row has a full set of cards. */
+.hr-eom-condition .feature-filter-layout.is-expanded{display:flex;flex-wrap:wrap;--filter-row-columns:3;--filter-action-width:104px}
+.hr-eom-condition .feature-filter-layout.is-expanded>.mobile-filter-group{--filter-reserve:0px;flex:0 0 calc((100% - (var(--filter-row-columns) - 1) * 8px - var(--filter-reserve)) / var(--filter-row-columns))}
+.hr-eom-condition .feature-filter-layout.is-expanded>.mobile-filter-group:where(:nth-child(3n+1):nth-last-child(4),:nth-child(3n+2):nth-last-child(3),:nth-child(3n):nth-last-child(2)){--filter-reserve:calc(var(--filter-action-width) + 8px)}
+.hr-eom-condition .feature-filter-layout.is-expanded>.mobile-filter-actions{flex:0 0 var(--filter-action-width);margin-left:0}
+.hr-eom-condition .mobile-filter-expand.is-only-narrow{display:none}
+.hr-eom-condition .mobile-filter-group .el-form>.el-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hr-native-condition-form .mobile-filter-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hr-native-condition-form .mobile-filter-actions>div{gap:2px;min-width:96px}
+.hr-native-condition-form .mobile-filter-actions .el-button{min-height:28px;height:28px;font-size:13px;padding:0 8px}
+.hr-native-condition-form .mobile-filter-actions .el-button--primary{height:34px;min-height:34px;background:white}
+.hr-eom-condition .mobile-filter-expand .is-expanded{transform:rotate(180deg)}
+@container(max-width:860px){
+ .hr-eom-condition .feature-filter-layout:not(.is-expanded){grid-template-columns:minmax(0,1fr) max-content}
+ .hr-eom-condition .feature-filter-layout:not(.is-expanded)>.mobile-filter-group:nth-child(n+2){display:none}
+ .hr-eom-condition .feature-filter-layout.is-expanded{--filter-row-columns:2}
+ .hr-eom-condition .feature-filter-layout.is-expanded>.mobile-filter-group{--filter-reserve:0px}
+ .hr-eom-condition .feature-filter-layout.is-expanded>.mobile-filter-group:where(:nth-child(2n+1):nth-last-child(3),:nth-child(2n):nth-last-child(2)){--filter-reserve:calc(var(--filter-action-width) + 8px)}
+ .hr-eom-condition .mobile-filter-expand.is-only-narrow{display:inline-flex}
+}
+@container(max-width:620px){
+ .hr-eom-condition .feature-filter-layout.is-expanded{--filter-row-columns:1}
+ .hr-eom-condition .feature-filter-layout.is-expanded>.mobile-filter-group{--filter-reserve:0px}
+ .hr-eom-condition .feature-filter-layout.is-expanded>.mobile-filter-group:where(:nth-last-child(2)){--filter-reserve:calc(var(--filter-action-width) + 8px)}
+ .hr-eom-condition .mobile-filter-group .el-form>.el-row,
+ .hr-native-condition-form .mobile-filter-group{grid-template-columns:minmax(0,1fr)}
+}
+.hr-shared-grid.is-card-view{background:transparent;border-radius:0}
+.hr-record-grid{height:100%;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;align-items:start;gap:10px;padding:10px 2px;overscroll-behavior:contain}
+.hr-record-card{min-width:0;padding:12px;border:1px solid var(--wecom-line);border-radius:12px;background:white;box-shadow:var(--wecom-shadow-1)}
+.hr-record-card>header{display:flex;align-items:flex-start;gap:9px}
+.hr-record-card__icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:9px;color:var(--wecom-primary);background:var(--wecom-primary-soft)}
+.hr-record-card>header>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.hr-record-card header small{color:var(--wecom-ink-3);font-size:11px}
+.hr-record-card h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:1.4;margin:0;color:var(--wecom-ink);font-weight:650}
+.hr-record-card dl{margin:12px 0 0;padding-top:5px;border-top:1px solid #f0f2f5}
+.hr-record-card dl>div{display:grid;grid-template-columns:minmax(96px,38%) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid #f3f5f7}
+.hr-record-card dt{font-size:12px;color:var(--wecom-ink-3)}
+.hr-record-card dd{margin:0;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px;line-height:1.45;font-weight:600;color:var(--wecom-ink-2)}
+.hr-record-card footer{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding-top:10px;margin-top:12px;font-size:12px;color:var(--wecom-ink-3)}
+.hr-record-card footer>small{margin-right:auto}
+.hr-record-card .card-expand-toggle{display:grid;width:100%;height:24px;place-items:center;margin-top:4px;padding:0;border:0;background:transparent;color:var(--wecom-ink-3);cursor:pointer}
+.hr-record-card .card-expand-toggle .is-expanded{transform:rotate(180deg)}
+.hr-record-grid>.el-empty{grid-column:1/-1}
+.density-compact .hr-record-card{padding:10px}.density-relaxed .hr-record-card{padding:18px}
+@media(max-width:1120px){.hr-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hr-record-grid{grid-template-columns:minmax(0,1fr)}}
+
+.hr-auto-table{height:100%;min-height:0;min-width:0}
+.hr-auto-table>.zz-table-wrapper{height:100%}
+.hr-auto-table .vxe-body--column .btns{justify-content:flex-start!important;flex-wrap:nowrap;gap:8px;width:max-content}
+.hr-auto-table .vxe-body--column .btns>*{flex-shrink:0;margin:0}
+.hr-shared-page .list-pagination .el-pagination{width:100%;display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.hr-shared-page .list-pagination .el-pagination__total{margin-right:auto;margin-left:0;flex-shrink:0}
+.hr-shared-page .list-pagination .el-pagination__sizes,.hr-shared-page .list-pagination .el-pagination__jump{margin:0}
+@media(max-width:720px){.hr-shared-page .list-pagination .el-pagination{width:max-content;min-width:100%}}
+
+/* Pagination spacing comes from one gap, without Element Plus sibling margins. */
+.hr-shared-page .list-pagination .el-pagination{gap:4px}
+.hr-shared-page .list-pagination .el-pagination>:not(.el-pagination__total){margin:0}
+.hr-shared-page .list-pagination .el-pager{display:flex;gap:4px}
+.hr-shared-page .list-pagination .el-pager>li{margin:0}
+.hr-shared-page .list-pagination .el-pagination__sizes{margin-right:4px}
+.hr-shared-page .list-pagination .el-pagination__jump{margin-left:4px}
+
+/* Keep row actions compact; toolbar and form buttons retain their own presentation. */
+.hr-auto-table .vxe-body--column .btns,
+.hr-table-actions :is(.appointment-actions,.offline-row-actions,.task-row-actions) {
+  justify-content:flex-start!important;
+  gap:4px;
+}
+.hr-table-actions :is(.cell,.vxe-cell--wrapper,.appointment-actions,.offline-row-actions,.task-row-actions) {
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap!important;
+  gap:4px!important;
+  width:max-content;
+  white-space:nowrap;
+}
+.hr-table-actions :is(.cell,.vxe-cell--wrapper,.appointment-actions,.offline-row-actions,.task-row-actions) > * { flex-shrink:0; }
+.hr-auto-table .vxe-body--column .btns .el-button,
+.hr-table-actions .el-button {
+  margin:0!important;
+  padding:4px 2px!important;
+  min-width:0;
+}
+.hr-auto-table .vxe-body--column .btns .el-button .el-icon,
+.hr-table-actions .el-button .el-icon { font-size:12px; }
+.hr-auto-table .vxe-body--column .btns .el-button .el-icon + span,
+.hr-table-actions .el-button .el-icon + span { margin-left:2px; }
+
+/* The dropdown trigger inherits a legacy separator that adds width and height. */
+.hr-auto-table .vxe-body--column .btns .el-button > span::after,
+.hr-auto-table .vxe-body--column .btns .el-button > .el-icon::after,
+.hr-table-actions .el-button > span::after,
+.hr-table-actions .el-button > .el-icon::after { content:none; }
+.hr-auto-table .vxe-body--column .btns .el-button--primary:not(.is-disabled),
+.hr-table-actions .el-button--primary:not(.is-disabled) { color:var(--wecom-primary)!important; }
+
+/* Keep configured danger actions red in the shared table/link presentation. */
+.hr-shared-grid .el-button--danger:not(.is-disabled),
+.hr-auto-table .vxe-body--column .btns .el-button--danger:not(.is-disabled),
+.hr-table-actions .el-button--danger:not(.is-disabled) { color:var(--el-color-danger)!important; }
+.hr-shared-grid .el-button--danger:not(.is-disabled):is(:hover,:focus-visible),
+.hr-auto-table .vxe-body--column .btns .el-button--danger:not(.is-disabled):is(:hover,:focus-visible),
+.hr-table-actions .el-button--danger:not(.is-disabled):is(:hover,:focus-visible) { background:var(--el-color-danger-light-9); }
+
+/* ZZButtons inherits the first action's icon for its overflow trigger. */
+.hr-auto-table .btns > .my-dropdown > .el-button > .el-icon > svg { display:none; }
+.hr-auto-table .btns > .my-dropdown > .el-button > .el-icon::before {
+  content:'';
+  width:1em;
+  height:1em;
+  background:currentColor;
+  mask:url('./more.svg') center / contain no-repeat;
+}

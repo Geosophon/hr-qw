@@ -1,0 +1,3 @@
+# PDF previews run in the browser; the optional Node canvas backend is unused.
+ignoredOptionalDependencies:
+  - '@napi-rs/canvas'

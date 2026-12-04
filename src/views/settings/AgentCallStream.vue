@@ -1,0 +1,11 @@
+<script setup lang="ts">
+import {ref,watch} from 'vue'
+import type {CallRow as Row} from '../../domain/agentCallFeed'
+const props=defineProps<{events?:Row[];state:string;live?:boolean;defaultOpen?:boolean}>()
+const open=ref(!!props.defaultOpen)
+watch(()=>props.defaultOpen,value=>{if(value)open.value=true})
+const names:Record<string,string>={start:'开始调用',metadata:'模型信息',reasoning:'模型返回的思考内容',content:'输出内容',usage:'用量',done:'输出结束',error:'流式中断'}
+function time(value:any){if(!value)return '';const date=new Date(String(value));return isNaN(date.getTime())?'':new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(date)}
+</script>
+<template><details :open="open" class="call-stream" @toggle="open=($event.target as HTMLDetailsElement).open"><summary>流式输出过程<span v-if="events?.length"> · {{events.length}} 段</span></summary><template v-if="open"><p v-if="!events?.length" class="stream-note">{{state==='running'?'尚未收到流式内容。':'这条历史记录未保存流式过程，可查看已有调用结果。'}}</p><p v-else-if="state==='running'" class="stream-note">{{live?'调用中，新输出将实时追加。':'调用中，可手动刷新记录查看新输出。'}}</p><div v-for="event in events" :key="event.sequence" :class="['stream-frame',event.type]"><header><strong>{{names[event.type]||event.type}}</strong><small>{{time(event.time)}}<span v-if="event.endTime"> — {{time(event.endTime)}}</span></small></header><pre v-if="event.text">{{event.text}}</pre><p v-if="event.message">{{event.message}}</p><small v-if="event.usage">{{JSON.stringify(event.usage)}}</small><p v-if="event.truncated">回复达到模型长度上限，内容不完整。</p></div></template></details></template>
+<style scoped>.call-stream{margin:12px 0}.call-stream summary{cursor:pointer;font-size:13px;color:#2563eb}.stream-note{font-size:12px;color:#64748b;line-height:1.7}.stream-frame{margin-top:10px;padding:12px;border-left:3px solid #dbeafe;background:#f8fafc;border-radius:6px}.stream-frame.reasoning{background:#faf5ff;border-color:#e9d5ff}.stream-frame.error{border-color:#fbbf24}.stream-frame header{display:flex;gap:12px;justify-content:space-between;align-items:center;font-size:12px}.stream-frame small{color:#64748b;font-size:11px}.stream-frame p{font-size:12px;line-height:1.7}.stream-frame pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7;max-height:360px;overflow:auto;margin:10px 0 0}</style>

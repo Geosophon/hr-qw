@@ -1,0 +1,29 @@
+<script setup lang="ts">
+import ResumeShare from '@/components/resume/ResumeShare.vue'
+import {computed,onActivated,onMounted,ref} from 'vue'
+import {Constant,resolveDataset,dataset,useDataService,type Dataset,type Row} from '@skzz/libs-base'
+import {FormConfig} from '@skzz/components-base'
+import {ElMessage} from 'element-plus'
+import ResumeWorkspace from '@/components/resume/ResumeWorkspace.vue'
+import ResumeDataEditor from '@/components/resume/ResumeDataEditor.vue'
+import {normalizeResumeData} from '@/domain/resumeData'
+import RecordCards from '../recruitment/RecordCards.vue'
+const service=useDataService('resumePool'),data=ref<Dataset>({}),condition=ref<Row>({}),page=ref({page:1,pageSize:20}),busy=ref(false),acting=ref(false),error=ref(''),record=ref<Row>(),detailOpen=ref(false)
+let request=0,detailRequest=0
+const form=computed(()=>FormConfig.fromRows(data.value.conditionFormConfig||[]))
+const ops=computed(()=>({...data.value.buttonConfig,filter:(button:Row,row:Row)=>button.buttonId==='detail'||(row.interested?button.buttonId==='withdraw':row.canExpress===true&&button.buttonId==='express')}))
+function payload(result:unknown,key:string):Row{const value=dataset(result,key) as Row;return value?.data??value}
+function display(row:Row,column:Row){if(column.field==='interested')return row.interested?'有意愿面试':'未表达';if(column.field==='screenedAt')return row.screenedAt?new Date(String(row.screenedAt)).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'}):'—';return row[String(column.field)]||'—'}
+async function load(reset=false){if(reset)page.value.page=1;const token=++request;busy.value=true;error.value='';try{const response=await service.button('search').query({'interviewInterest.list':{...condition.value,...page.value,requireConfig:Constant.RequireAllConfig}});if(token===request)data.value=resolveDataset(response,'interviewInterest.list')}catch(cause){if(token===request)error.value=cause instanceof Error?cause.message:'简历读取失败'}finally{if(token===request)busy.value=false}}
+async function detail(row:Row){const token=++detailRequest;record.value=undefined;detailOpen.value=true;error.value='';try{const value=payload(await service.button('detail').query({'interviewInterest.detail':{id:row.id}}),'interviewInterest.detail');if(token===detailRequest&&detailOpen.value)record.value=value}catch(cause){ElMessage.error(cause instanceof Error?cause.message:'简历已不可查看');if(token===detailRequest)detailOpen.value=false}}
+async function change(row:Row){if(acting.value)return;acting.value=true;try{const current=record.value?.id===row.id?record.value:payload(await service.button('detail').query({'interviewInterest.detail':{id:row.id}}),'interviewInterest.detail');if(!current.interested&&current.canExpress!==true)throw Error('当前阶段暂停新增面试意愿，请刷新查看');const button=current.interested?'withdraw':'express';const next=payload(await service.button(button).exec({['interviewInterest.'+button]:{id:current.id,screeningEventId:current.screeningEventId}}),'interviewInterest.'+button);if(record.value?.id===current.id)record.value={...record.value,...next};ElMessage.success(next.interested?'已表达面试意愿':'已取消面试意愿');await load()}catch(cause){ElMessage.error(cause instanceof Error?cause.message:'操作失败，请刷新后重试');record.value=undefined;detailOpen.value=false;void load()}finally{acting.value=false}}
+function action(button:Row,row:Row){if(button.buttonId==='detail')void detail(row);else void change(row)}
+let activated=false
+onMounted(()=>{void load()});onActivated(()=>{if(activated)void load();activated=true})
+</script>
+<template><zz-page v-loading="busy"><template #description><p>查看HR初筛复核通过的简历，表达面试意愿，HR将统一安排面试。</p></template><template #top><el-alert v-if="error" :title="error" type="error" :closable="false"/></template><template #condition><ZZForm v-model="condition" :form-config="form" inline hidden-submit show-reset @submit="load(true)" @change="load(true)" @reset="condition={};load(true)"/></template><template #grid="{viewMode}"><RecordCards v-if="viewMode==='cards'" :datas="data.datas" :columns="data.columns" :ops="ops" menu-id="resumePool" @action="action"><template v-for="column in data.columns" #[String(column.field)]="{row}">{{display(row,column)}}</template></RecordCards><zz-table v-else :datas="data.datas" :config="{columns:data.columns,multiSelect:false}" :ops="ops" @button-event="action"><template #interested="{scope}">{{scope.row.interested?'有意愿面试':'未表达'}}</template><template #screenedAt="{scope}">{{display(scope.row,{field:'screenedAt'})}}</template></zz-table></template><template #pagination><pagination v-model="page" :config="data.pageInfo" @pagination="load()"/></template><template #modal><el-dialog v-model="detailOpen" title="初筛通过简历" class="hr-content-dialog resume-workspace-dialog" fullscreen destroy-on-close><ResumeWorkspace v-if="record" :key="String(record.id)" :record="record.snapshot" menu="resumePool" :task="{kind:'resumePool',id:String(record.id)}"><template #heading><div class="resume-pool-heading"><h3>{{record.snapshot.profile?.name}} · {{record.snapshot.job?.title}}</h3><p>{{record.stageLabel}}</p><p v-if="!record.canExpress">当前阶段暂停新增面试意愿</p></div></template><template #actions><ResumeShare menu="resumePool" :source-id="String(record.id)"/><zz-button v-if="record.interested||record.canExpress" :key="String(record.interested)" :menu-id="'resumePool'" :btn="{buttonId:record.interested?'withdraw':'express'}" :handler="()=>change(record!)" :loading="acting"/></template><ResumeDataEditor v-if="record.snapshot.resumeData" :model-value="normalizeResumeData(record.snapshot.resumeData)" disabled/><p v-else style="white-space:pre-wrap">{{record.snapshot.resumeText||'暂无简历文字'}}</p></ResumeWorkspace></el-dialog></template></zz-page></template>
+
+<style scoped>
+.resume-pool-heading{display:flex;align-items:center;flex:1 1 320px;flex-wrap:wrap;gap:8px 16px;min-width:0}
+.resume-pool-heading p{margin:0;overflow-wrap:anywhere}
+</style>

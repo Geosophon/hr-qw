@@ -1,0 +1,41 @@
+{
+  "source": "/Users/mac/data/workspace/zz/sstde/zz-gis-engine",
+  "packages": [
+    {
+      "name": "@skzz/libs-base",
+      "version": "0.0.4-hr.20261011.4a1eeedced38",
+      "archive": "skzz-libs-base-0.0.4-hr.20261011.4a1eeedced38.tgz",
+      "sha256": "70a15dd41e0aba6cd5d08cde3ca3680609bf2f93b2f01160cd331e1e6a340d47",
+      "verifiedSourceFiles": 45,
+      "sourceDistSha256": "b458216378e16888a20d69ad4e57026bf76765760a342b7453b788b14b3ea611",
+      "packagingAdjustments": [
+        "workspace peers resolved to HR dependency versions"
+      ]
+    },
+    {
+      "name": "@skzz/packages-base",
+      "version": "1.0.0-hr.20261011.77114df48b15",
+      "archive": "skzz-packages-base-1.0.0-hr.20261011.77114df48b15.tgz",
+      "sha256": "aa877b0585864d1cfbebe30e0c749ca18cb8fccf882206ab4fb47497ecb9db30",
+      "verifiedSourceFiles": 18,
+      "sourceDistSha256": "eb479c09e74c0444a8dca2023d41d057d24a0c14dd466ab185728d74163958d9",
+      "packagingAdjustments": [
+        "workspace peers resolved to HR dependency versions",
+        "UMD public entry corrected to existing artifact"
+      ]
+    },
+    {
+      "name": "@skzz/packages-platform",
+      "version": "1.0.0-hr.20261011.2c0f80b3438a",
+      "archive": "skzz-packages-platform-1.0.0-hr.20261011.2c0f80b3438a.tgz",
+      "sha256": "7ad5a6527dd492e973eb05b1f16fb3c5faa907a17b41608478ae24abead7f30c",
+      "verifiedSourceFiles": 59,
+      "sourceDistSha256": "c157514ebff08953a37b69faea5b7b2e9fa3b2c039e5e9019e5aabcc47f3caa1",
+      "packagingAdjustments": [
+        "workspace peers resolved to HR dependency versions",
+        "UMD public entry corrected to existing artifact",
+        "portable public component declaration"
+      ]
+    }
+  ]
+}
